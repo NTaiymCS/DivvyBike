@@ -13,3 +13,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Compile
         run: g++ -std=c++11 -Wall -Wextra -pedantic main.cpp -o divvy-bike
+      - name: Load the sample data and show quick stats
+        run: |
+          printf 'stations.txt\ntrips.txt\nstats\n#\n' | ./divvy-bike > output.txt
+          grep -q 'stations:' output.txt
+          grep -q 'trips:' output.txt
